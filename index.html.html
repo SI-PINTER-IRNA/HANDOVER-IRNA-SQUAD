@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANDOVER IRNA SQUAD - SIMRS & Operan Shift Perawat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Print-specific overrides */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                grid-column: span 12 / span 12 !important;
+            }
+            .print-card {
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                margin-bottom: 1rem !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 1.5cm;
+            }
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800 antialiased flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/10 p-2 rounded-lg">
+                        <i data-lucide="activity" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-wider block">IRNA SQUAD</span>
+                        <span class="text-[10px] text-blue-200 block -mt-1 font-medium">SISTEM HANDOVER PASIEN</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-full border border-white/10">
+                        <i data-lucide="clock" class="w-4 h-4 text-emerald-300"></i>
+                        <span id="live-clock" class="font-mono text-xs font-bold">--:--:--</span>
+                    </div>
+                    <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-500 transition px-4 py-2 rounded-lg font-semibold text-xs flex items-center gap-2 shadow-sm">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Cetak Operan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- STATS & OVERVIEW BANNER (Hidden on print) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 no-print">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-slate-400 block uppercase">Total Pasien Aktif</span>
+                    <span id="stat-total" class="text-2xl font-extrabold text-slate-800 mt-1">0</span>
+                </div>
+                <div class="bg-blue-50 p-2.5 rounded-lg text-blue-600"><i data-lucide="users" class="w-6 h-6"></i></div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-slate-400 block uppercase">Shift Pagi</span>
+                    <span id="stat-pagi" class="text-2xl font-extrabold text-orange-600 mt-1">0</span>
+                </div>
+                <div class="bg-orange-50 p-2.5 rounded-lg text-orange-600"><i data-lucide="sun" class="w-6 h-6"></i></div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-slate-400 block uppercase">Shift Siang</span>
+                    <span id="stat-siang" class="text-2xl font-extrabold text-emerald-600 mt-1">0</span>
+                </div>
+                <div class="bg-emerald-50 p-2.5 rounded-lg text-emerald-600"><i data-lucide="sunset" class="w-6 h-6"></i></div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-slate-400 block uppercase">Shift Malam</span>
+                    <span id="stat-malam" class="text-2xl font-extrabold text-indigo-600 mt-1">0</span>
+                </div>
+                <div class="bg-indigo-50 p-2.5 rounded-lg text-indigo-600"><i data-lucide="moon" class="w-6 h-6"></i></div>
+            </div>
+        </div>
+
+        <!-- LAYOUT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT PANEL: FORM INPUT & SPREADSHEET INTEGRATION (Hidden on Print) -->
+            <div class="lg:col-span-5 xl:col-span-4 no-print space-y-6">
+                
+                <!-- PATIENT FORM CARD -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200/80 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 px-5 py-4 text-white flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="file-plus" class="w-5 h-5 text-blue-200"></i>
+                            <h2 id="form-title" class="font-bold tracking-tight">Input Pasien Baru</h2>
+                        </div>
+                        <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden text-xs bg-white/20 hover:bg-white/30 px-2 py-1 rounded transition">
+                            Batal Edit
+                        </button>
+                    </div>
+                    
+                    <form id="handover-form" class="p-5 space-y-4" onsubmit="savePatient(event)">
+                        <input type="hidden" id="edit-id">
+                        
+                        <!-- SHIFT SELECTOR -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Shift Tujuan Operan</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="border rounded-lg p-2.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition border-slate-200 [&:has(input:checked)]:border-orange-500 [&:has(input:checked)]:bg-orange-50/30">
+                                    <input type="radio" name="form-shift" value="Pagi" checked class="sr-only">
+                                    <i data-lucide="sun" class="w-4 h-4 text-orange-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">Pagi</span>
+                                </label>
+                                <label class="border rounded-lg p-2.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition border-slate-200 [&:has(input:checked)]:border-emerald-500 [&:has(input:checked)]:bg-emerald-50/30">
+                                    <input type="radio" name="form-shift" value="Siang" class="sr-only">
+                                    <i data-lucide="sunset" class="w-4 h-4 text-emerald-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">Siang</span>
+                                </label>
+                                <label class="border rounded-lg p-2.5 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition border-slate-200 [&:has(input:checked)]:border-indigo-500 [&:has(input:checked)]:bg-indigo-50/30">
+                                    <input type="radio" name="form-shift" value="Malam" class="sr-only">
+                                    <i data-lucide="moon" class="w-4 h-4 text-indigo-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">Malam</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- BASIC INFO -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Nama Lengkap Pasien</label>
+                                <input type="text" id="form-name" required placeholder="Contoh: Tn. Budi Santoso" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-sm">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">No. Kamar & Bed</label>
+                                <input type="text" id="form-bed" required placeholder="Contoh: Sakura 04-A" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- DIAGNOSA & PENANGGUNG JAWAB -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Diagnosa Medis</label>
+                                <input type="text" id="form-diagnosis" required placeholder="Contoh: Post Op Apendiktomi" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-sm">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Perawat PJ (Shift Ini)</label>
+                                <input type="text" id="form-pj" placeholder="Contoh: Ns. Siska, S.Kep" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- SBAR SECTIONS -->
+                        <div class="border-t pt-3 space-y-3">
+                            <h3 class="text-xs font-extrabold text-blue-700 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i> Rincian Operan SBAR
+                            </h3>
+                            
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase block"><span class="text-orange-500 font-bold">S</span> - Situation (Kondisi saat ini / Keluhan)</label>
+                                <textarea id="form-s" rows="2" placeholder="Contoh: Pasien mengeluh nyeri luka operasi skala 4, terpasang infus RL 20 tpm." class="w-full px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-xs leading-relaxed"></textarea>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase block"><span class="text-emerald-500 font-bold">B</span> - Background (Riwayat & Intervensi Medis)</label>
+                                <textarea id="form-b" rows="2" placeholder="Contoh: Riwayat asma disangkal. Pasien baru kembali dari OK pukul 11.00 WIB." class="w-full px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-xs leading-relaxed"></textarea>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase block"><span class="text-blue-500 font-bold">A</span> - Assessment (Hasil TTV & Lab Terkini)</label>
+                                <textarea id="form-a" rows="2" placeholder="Contoh: TTV: TD 120/80, HR 88, Temp 36.8°C. Urin tampung jernih 150cc." class="w-full px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-xs leading-relaxed"></textarea>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase block"><span class="text-indigo-500 font-bold">R</span> - Recommendation (Instruksi / Tindak Lanjut)</label>
+                                <textarea id="form-r" rows="2" placeholder="Contoh: Berikan ketorolac 30mg IV pukul 14.00 WIB, awasi perdarahan luka." class="w-full px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border-slate-200 text-xs leading-relaxed"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- BUTTON ACTION -->
+                        <button type="submit" id="btn-submit" class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-2.5 rounded-lg font-bold text-sm shadow-md shadow-blue-200 flex items-center justify-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i> Simpan Data Pasien
+                        </button>
+                    </form>
+                </div>
+
+                <!-- SPREADSHEET INTEGRATION CARD -->
+                <div class="bg-white rounded-xl shadow-md border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b pb-2">
+                        <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
+                            Google Sheets Sync
+                        </h3>
+                        <button onclick="openSpreadsheetGuide()" class="text-[10px] text-blue-600 hover:underline font-bold flex items-center gap-0.5">
+                            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Panduan
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block">Apps Script URL / Web App URL</label>
+                        <input type="url" id="sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 border-slate-200 text-xs">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="saveSheetUrl()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan URL
+                        </button>
+                        <button onclick="exportToSpreadsheet()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Kirim Data
+                        </button>
+                    </div>
+                    <p class="text-[9px] text-slate-400 italic leading-snug">Data pasien aktif akan dikirim langsung ke spreadsheet Anda yang terhubung.</p>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: PATIENTS LIST, TABS & FILTERS -->
+            <div class="lg:col-span-7 xl:col-span-8 print-full-width space-y-4">
+                
+                <!-- TABS SYSTEM (Hidden on Print) -->
+                <div class="bg-slate-200/60 p-1 rounded-xl flex no-print">
+                    <button id="tab-active" onclick="switchTab('active')" class="flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 bg-white text-blue-800 shadow-sm">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        Pasien Aktif (<span id="count-active">0</span>)
+                    </button>
+                    <button id="tab-history" onclick="switchTab('history')" class="flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800">
+                        <i data-lucide="archive" class="w-4 h-4"></i>
+                        Riwayat & Arsip (<span id="count-history">0</span>)
+                    </button>
+                </div>
+
+                <!-- FILTER & SEARCH BAR (Hidden on Print) -->
+                <div id="filter-bar-container" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 no-print flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <!-- Search Input -->
+                    <div class="relative w-full md:w-80">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                        </span>
+                        <input type="text" id="search-bar" oninput="updateFilters()" placeholder="Cari Nama Pasien / No. Bed / Diagnosa..." class="w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <!-- Shift Filters -->
+                    <div class="flex items-center gap-1.5 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+                        <span class="text-xs font-semibold text-slate-400 mr-2 uppercase tracking-wider shrink-0">Filter Shift:</span>
+                        <button onclick="setFilter('Semua')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">Semua</button>
+                        <button onclick="setFilter('Pagi')" id="filter-pagi" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-600">Pagi</button>
+                        <button onclick="setFilter('Siang')" id="filter-siang" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-600">Siang</button>
+                        <button onclick="setFilter('Malam')" id="filter-malam" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-600">Malam</button>
+                    </div>
+                </div>
+
+                <!-- PATIENT CARDS LIST -->
+                <div id="patient-list-container" class="space-y-4">
+                    <!-- Cards will be generated here by Javascript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-widest">&copy; 2026 HANDOVER IRNA SQUAD. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- ================= CUSTOM DIALOGS & ALERTS ================= -->
+    
+    <!-- Toast Notification (Top Right) -->
+    <div id="toast-notif" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 no-print">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800">
+            <div id="toast-icon-bg" class="bg-emerald-500/15 p-1 rounded-lg text-emerald-400">
+                <i data-lucide="check-circle" id="toast-icon" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <span id="toast-message" class="text-xs font-bold tracking-tight">Sukses menyimpan data!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 no-print">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-200 border">
+            <div class="flex items-center gap-3 text-red-500 mb-4">
+                <div class="bg-red-50 p-2.5 rounded-full"><i data-lucide="alert-triangle" class="w-6 h-6"></i></div>
+                <h3 class="font-extrabold text-lg text-slate-800">Konfirmasi Hapus</h3>
+            </div>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">Apakah Anda yakin ingin menghapus data pasien ini dari sistem secara permanen? Tindakan ini tidak bisa dibatalkan.</p>
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-lg text-xs font-bold border hover:bg-slate-50 text-slate-600">Batal</button>
+                <button id="confirm-delete-btn" class="px-4 py-2 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-200">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archive Confirmation Modal -->
+    <div id="archive-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 no-print">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-200 border">
+            <div class="flex items-center gap-3 text-blue-500 mb-4">
+                <div class="bg-blue-50 p-2.5 rounded-full"><i data-lucide="archive" class="w-6 h-6"></i></div>
+                <h3 class="font-extrabold text-lg text-slate-800">Arsip Handover</h3>
+            </div>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">Apakah Anda ingin mengarsipkan data operan pasien ini? Pasien akan dipindahkan ke tab Riwayat & Arsip.</p>
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeArchiveModal()" class="px-4 py-2 rounded-lg text-xs font-bold border hover:bg-slate-50 text-slate-600">Batal</button>
+                <button id="confirm-archive-btn" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-200">Arsipkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Dialog Modal (Validation/Warnings) -->
+    <div id="alert-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 no-print">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-200 border">
+            <div class="flex items-center gap-3 text-amber-500 mb-4">
+                <div class="bg-amber-50 p-2.5 rounded-full"><i data-lucide="info" class="w-6 h-6"></i></div>
+                <h3 class="font-extrabold text-lg text-slate-800">Perhatian</h3>
+            </div>
+            <p id="alert-message" class="text-xs text-slate-500 mb-6 leading-relaxed">Formulir pendaftaran belum lengkap.</p>
+            <div class="flex justify-end">
+                <button onclick="closeAlertModal()" class="px-5 py-2.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spreadsheet Connection Guide Modal -->
+    <div id="guide-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 overflow-y-auto no-print">
+        <div class="bg-white rounded-2xl p-6 max-w-2xl w-full mx-4 shadow-2xl my-8 transform scale-95 transition-transform duration-200 border max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <div class="flex items-center gap-2.5 text-emerald-600">
+                    <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                    <h3 class="font-extrabold text-lg text-slate-800">Panduan Sinkronisasi Google Sheets</h3>
+                </div>
+                <button onclick="closeSpreadsheetGuide()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-4 text-xs text-slate-600 leading-relaxed">
+                <p>Ikuti langkah-langkah di bawah ini untuk menghubungkan aplikasi <strong>HANDOVER IRNA SQUAD</strong> dengan Google Spreadsheet Anda:</p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    <li>Buat Spreadsheet Baru di Google Drive Anda.</li>
+                    <li>Di Google Sheet, buka menu <strong>Ekstensi (Extensions)</strong> &gt; pilih <strong>Apps Script</strong>.</li>
+                    <li>Hapus seluruh kode default di editor Apps Script, lalu tempel kode berikut:
+                        <pre class="bg-slate-100 p-3 rounded-lg font-mono text-[10px] mt-1.5 overflow-x-auto text-slate-800 select-all">
+function doPost(e) {
+  try {
+    var json = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    
+    // Jika sheet masih kosong, buat baris header
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Tanggal Handover", "Nama Pasien", "No. Bed", "Diagnosa", "Perawat PJ", "Shift", "Situation (S)", "Background (B)", "Assessment (A)", "Recommendation (R)"]);
+    }
+    
+    // Tulis setiap data pasien
+    json.forEach(function(p) {
+      sheet.appendRow([
+        p.timestamp,
+        p.name,
+        p.bed,
+        p.diagnosis,
+        p.pj,
+        p.shift,
+        p.s,
+        p.b,
+        p.a,
+        p.r
+      ]);
+    });
+    
+    return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(error) {
+    return ContentService.createTextOutput(JSON.stringify({"status": "error", "message": error.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput("Koneksi berhasil terjalin!");
+}</pre>
+                    </li>
+                    <li>Klik ikon **Save (Simpan)** di Apps Script.</li>
+                    <li>Klik tombol **Terapkan (Deploy)** di pojok kanan atas &gt; pilih **Penerapan baru (New deployment)**.</li>
+                    <li>Klik ikon gir di sebelah "Pilih Jenis" &gt; pilih **Aplikasi web (Web app)**.</li>
+                    <li>Atur pengaturannya:
+                        <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                            <li><strong>Deskripsi:</strong> Handover Sync</li>
+                            <li><strong>Jalankan sebagai:</strong> Saya (alamat email Anda)</li>
+                            <li><strong>Siapa yang memiliki akses:</strong> Siapa saja (Anyone) <span class="text-red-500 font-bold">*Wajib</span></li>
+                        </ul>
+                    </li>
+                    <li>Klik **Terapkan (Deploy)**. Setujui otorisasi akun Google Anda jika diminta.</li>
+                    <li>Salin **URL Aplikasi Web** yang diberikan, lalu tempelkan ke kolom Spreadsheet URL di samping kiri aplikasi ini.</li>
+                </ol>
+            </div>
+            <div class="flex justify-end border-t pt-4 mt-6">
+                <button onclick="closeSpreadsheetGuide()" class="px-5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition">Mengerti & Tutup</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================= JAVA SCRIPT ================================= -->
+    <script>
+        // MOCK DATA (Seeds when localStorage is empty)
+        const mockPatients = [
+            {
+                id: 1,
+                name: "Tn. Heri Prasetyo",
+                bed: "Sakura 02-B",
+                diagnosis: "Post Op Hernia Inguinalis",
+                pj: "Ns. Diana, S.Kep",
+                shift: "Pagi",
+                s: "Pasien mengeluh luka bekas operasi sedikit nyeri (Skala 3).",
+                b: "Pasien terpasang infus NaCl 0.9% 500ml / 8 jam. Riwayat alergi obat penisilin.",
+                a: "TTV stabil: TD 115/75 mmHg, Nadi 80 x/mnt, Suhu 36.5°C, SpO2 99% udara bebas.",
+                r: "Ganti verban luka operasi besok pagi, berikan ketorolac 30mg IV pukul 12.00 WIB.",
+                timestamp: "31/05/2026, 08:30:15"
+            },
+            {
+                id: 2,
+                name: "Ny. Lestari Wahyuni",
+                bed: "Sakura 05-A",
+                diagnosis: "Gastroenteritis Akut (GEA)",
+                pj: "Ns. Bambang, A.Md.Kep",
+                shift: "Siang",
+                s: "Diare sudah berkurang dari 6 kali menjadi 2 kali, pasien lemas.",
+                b: "Masuk rumah sakit 2 hari lalu akibat mual muntah berlebih. Dehidrasi sedang.",
+                a: "TTV: TD 110/70, Nadi 84, Suhu 37.0°C. Terapi rehidrasi lancar, turgor kulit membaik.",
+                r: "Pertahankan infus RL 20 tpm, cek berkala eliminasi pasien, konsul diet lunak berlanjut.",
+                timestamp: "31/05/2026, 14:15:33"
+            }
+        ];
+
+        // Core App State
+        let patients = [];
+        let archivedPatients = [];
+        let currentFilter = 'Semua';
+        let deleteIdTarget = null;
+        let archiveIdTarget = null;
+        let activeTab = 'active'; // 'active' or 'history'
+
+        // On Load initialization
+        window.onload = function() {
+            // Load from storage or set default mock data
+            const savedData = localStorage.getItem('handover_irna_squad_data_v3');
+            const savedHistory = localStorage.getItem('handover_irna_squad_history_v3');
+            const savedSheetUrl = localStorage.getItem('handover_irna_spreadsheet_url');
+
+            if (savedData) {
+                patients = JSON.parse(savedData);
+            } else {
+                patients = mockPatients;
+                saveToStorage();
+            }
+
+            if (savedHistory) {
+                archivedPatients = JSON.parse(savedHistory);
+            }
+
+            if (savedSheetUrl) {
+                document.getElementById('sheet-url').value = savedSheetUrl;
+            }
+            
+            // Start Clock
+            startClock();
+            
+            // Render View
+            render();
+            
+            // Initialize Lucide Icons
+            lucide.createIcons();
+        };
+
+        // --- CLOCK AND DATE ---
+        function startClock() {
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('live-clock').innerText = now.toLocaleTimeString('id-ID');
+            }, 1000);
+        }
+
+        // --- DATABASE SYNC ---
+        function saveToStorage() {
+            localStorage.setItem('handover_irna_squad_data_v3', JSON.stringify(patients));
+            localStorage.setItem('handover_irna_squad_history_v3', JSON.stringify(archivedPatients));
+        }
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notif');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIconBg = document.getElementById('toast-icon-bg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+
+            if (type === 'success') {
+                toastIconBg.className = "bg-emerald-500/15 p-1 rounded-lg text-emerald-400";
+                toastIcon.setAttribute('data-lucide', 'check-circle');
+            } else if (type === 'error') {
+                toastIconBg.className = "bg-red-500/15 p-1 rounded-lg text-red-400";
+                toastIcon.setAttribute('data-lucide', 'x-circle');
+            } else {
+                toastIconBg.className = "bg-blue-500/15 p-1 rounded-lg text-blue-400";
+                toastIcon.setAttribute('data-lucide', 'info');
+            }
+            
+            lucide.createIcons();
+            toast.classList.remove('translate-x-full');
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        // --- CUSTOM MODALS HANDLERS ---
+        function openAlert(message) {
+            document.getElementById('alert-message').innerText = message;
+            const modal = document.getElementById('alert-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-95');
+        }
+
+        function closeAlertModal() {
+            const modal = document.getElementById('alert-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.add('scale-95');
+        }
+
+        function openConfirmDelete(id) {
+            deleteIdTarget = id;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-95');
+            
+            document.getElementById('confirm-delete-btn').onclick = function() {
+                if (activeTab === 'active') {
+                    patients = patients.filter(p => p.id !== deleteIdTarget);
+                } else {
+                    archivedPatients = archivedPatients.filter(p => p.id !== deleteIdTarget);
+                }
+                saveToStorage();
+                closeDeleteModal();
+                showToast("Data pasien berhasil dihapus!");
+                render();
+            }
+        }
+
+        function closeDeleteModal() {
+            deleteIdTarget = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.add('scale-95');
+        }
+
+        function openConfirmArchive(id) {
+            archiveIdTarget = id;
+            const modal = document.getElementById('archive-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-95');
+
+            document.getElementById('confirm-archive-btn').onclick = function() {
+                const patientToArchive = patients.find(p => p.id === archiveIdTarget);
+                if (patientToArchive) {
+                    patients = patients.filter(p => p.id !== archiveIdTarget);
+                    archivedPatients.unshift(patientToArchive);
+                    saveToStorage();
+                    showToast("Pasien berhasil diarsipkan ke riwayat!");
+                }
+                closeArchiveModal();
+                render();
+            }
+        }
+
+        function closeArchiveModal() {
+            archiveIdTarget = null;
+            const modal = document.getElementById('archive-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.add('scale-95');
+        }
+
+        function restorePatient(id) {
+            const patientToRestore = archivedPatients.find(p => p.id === id);
+            if (patientToRestore) {
+                archivedPatients = archivedPatients.filter(p => p.id !== id);
+                patients.unshift(patientToRestore);
+                saveToStorage();
+                showToast("Pasien dikembalikan ke daftar aktif!");
+                render();
+            }
+        }
+
+        function openSpreadsheetGuide() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-95');
+        }
+
+        function closeSpreadsheetGuide() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.add('scale-95');
+        }
+
+        // --- ADD AND EDIT LOGIC ---
+        function savePatient(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('form-name').value.trim();
+            const bed = document.getElementById('form-bed').value.trim();
+            const diagnosis = document.getElementById('form-diagnosis').value.trim();
+            const pj = document.getElementById('form-pj').value.trim() || 'Ns. Berjaga';
+            const s = document.getElementById('form-s').value.trim() || '-';
+            const b = document.getElementById('form-b').value.trim() || '-';
+            const a = document.getElementById('form-a').value.trim() || '-';
+            const r = document.getElementById('form-r').value.trim() || '-';
+            
+            // Fetch radio buttons
+            const shiftRadios = document.getElementsByName('form-shift');
+            let selectedShift = 'Pagi';
+            for (let radio of shiftRadios) {
+                if (radio.checked) {
+                    selectedShift = radio.value;
+                    break;
+                }
+            }
+
+            if (!name || !bed || !diagnosis) {
+                openAlert("Harap isi Nama Pasien, Nomor Bed, dan Diagnosa!");
+                return;
+            }
+
+            const editId = document.getElementById('edit-id').value;
+
+            if (editId) {
+                // Editing mode
+                patients = patients.map(p => {
+                    if (p.id == editId) {
+                        return {
+                            ...p,
+                            name, bed, diagnosis, pj, s, b, a, r,
+                            shift: selectedShift,
+                            timestamp: new Date().toLocaleString('id-ID')
+                        };
+                    }
+                    return p;
+                });
+                showToast("Data operan pasien berhasil diperbarui!");
+            } else {
+                // Creating mode
+                const newPatient = {
+                    id: Date.now(),
+                    name, bed, diagnosis, pj, s, b, a, r,
+                    shift: selectedShift,
+                    timestamp: new Date().toLocaleString('id-ID')
+                };
+                patients.unshift(newPatient);
+                showToast("Data operan pasien baru ditambahkan!");
+            }
+
+            saveToStorage();
+            resetForm();
+            render();
+        }
+
+        function startEdit(id) {
+            const patient = patients.find(p => p.id === id);
+            if (!patient) return;
+
+            document.getElementById('edit-id').value = patient.id;
+            document.getElementById('form-name').value = patient.name;
+            document.getElementById('form-bed').value = patient.bed;
+            document.getElementById('form-diagnosis').value = patient.diagnosis;
+            document.getElementById('form-pj').value = patient.pj;
+            document.getElementById('form-s').value = patient.s;
+            document.getElementById('form-b').value = patient.b;
+            document.getElementById('form-a').value = patient.a;
+            document.getElementById('form-r').value = patient.r;
+
+            // Set Shift radio
+            const shiftRadios = document.getElementsByName('form-shift');
+            for (let radio of shiftRadios) {
+                if (radio.value === patient.shift) {
+                    radio.checked = true;
+                }
+            }
+
+            // Update UI components
+            document.getElementById('form-title').innerText = "Edit Data Pasien";
+            document.getElementById('btn-submit').innerHTML = `<i data-lucide="edit-3" class="w-4 h-4"></i> Update Data Pasien`;
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            
+            // Scroll smoothly to form view on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function cancelEdit() {
+            resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('edit-id').value = "";
+            document.getElementById('handover-form').reset();
+            document.getElementById('form-title').innerText = "Input Pasien Baru";
+            document.getElementById('btn-submit').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Simpan Data Pasien`;
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            
+            // Reset checked state manually if needed to 'Pagi'
+            document.getElementsByName('form-shift')[0].checked = true;
+            lucide.createIcons();
+        }
+
+        // --- FILTERS & SEARCH CONTROL ---
+        function setFilter(filterVal) {
+            currentFilter = filterVal;
+            
+            // Update Active button visuals
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-600 transition";
+            });
+
+            const activeBtn = document.getElementById(`filter-${filterVal.toLowerCase()}`);
+            if (activeBtn) {
+                activeBtn.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition";
+            }
+
+            render();
+        }
+
+        function updateFilters() {
+            render();
+        }
+
+        // --- TAB SWITCHER ---
+        function switchTab(tab) {
+            activeTab = tab;
+            const tabActiveBtn = document.getElementById('tab-active');
+            const tabHistoryBtn = document.getElementById('tab-history');
+            const filterBar = document.getElementById('filter-bar-container');
+
+            if (tab === 'active') {
+                tabActiveBtn.className = "flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 bg-white text-blue-800 shadow-sm";
+                tabHistoryBtn.className = "flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800";
+                filterBar.classList.remove('hidden');
+            } else {
+                tabHistoryBtn.className = "flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 bg-white text-blue-800 shadow-sm";
+                tabActiveBtn.className = "flex-1 py-2.5 text-xs font-extrabold rounded-lg transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800";
+                filterBar.classList.add('hidden'); // Hide filter in history to show simple log
+            }
+            render();
+        }
+
+        // --- SPREADSHEET SYNC METHODS ---
+        function saveSheetUrl() {
+            const url = document.getElementById('sheet-url').value.trim();
+            if (url) {
+                localStorage.setItem('handover_irna_spreadsheet_url', url);
+                showToast("URL Google Spreadsheet berhasil disimpan!");
+            } else {
+                localStorage.removeItem('handover_irna_spreadsheet_url');
+                showToast("URL Spreadsheet dikosongkan.", "info");
+            }
+        }
+
+        function exportToSpreadsheet() {
+            const url = localStorage.getItem('handover_irna_spreadsheet_url') || document.getElementById('sheet-url').value.trim();
+            
+            if (!url) {
+                openAlert("Harap masukkan URL Web App Google Apps Script terlebih dahulu!");
+                return;
+            }
+
+            if (patients.length === 0) {
+                openAlert("Tidak ada data pasien aktif yang bisa dikirim.");
+                return;
+            }
+
+            showToast("Mengirim data ke Google Sheets...", "info");
+
+            // Post payload
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors', // standard workaround for Apps Script redirects in HTML forms
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(patients)
+            })
+            .then(() => {
+                showToast("Sinkronisasi berhasil! Silakan cek Google Sheet Anda.", "success");
+            })
+            .catch(err => {
+                console.error(err);
+                showToast("Gagal melakukan sinkronisasi. Cek Apps Script URL Anda.", "error");
+            });
+        }
+
+
+        // --- DYNAMIC RENDERING PANEL ---
+        function render() {
+            const container = document.getElementById('patient-list-container');
+            const searchVal = document.getElementById('search-bar').value.toLowerCase();
+            
+            // Filter logic
+            const filteredActive = patients.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchVal) || 
+                                      p.bed.toLowerCase().includes(searchVal) ||
+                                      p.diagnosis.toLowerCase().includes(searchVal);
+                const matchesShift = currentFilter === 'Semua' || p.shift === currentFilter;
+                return matchesSearch && matchesShift;
+            });
+
+            // Update tab badges
+            document.getElementById('count-active').innerText = patients.length;
+            document.getElementById('count-history').innerText = archivedPatients.length;
+
+            // Update stats indicators
+            updateStats();
+
+            const targetArray = activeTab === 'active' ? filteredActive : archivedPatients;
+
+            if (targetArray.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 py-16 text-center no-print">
+                        <i data-lucide="user-minus" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                        <h4 class="font-bold text-slate-700">${activeTab === 'active' ? 'Tidak Ada Data Pasien' : 'Belum Ada Riwayat Arsip'}</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+                            ${activeTab === 'active' ? 'Silakan tambahkan data pasien baru di form sebelah kiri atau ubah filter pencarian Anda.' : 'Data pasien yang telah diarsipkan akan muncul di sini.'}
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Build HTML
+            let htmlContent = '';
+            targetArray.forEach(p => {
+                // Badges style per Shift
+                let badgeClass = '';
+                let borderClass = '';
+                if (p.shift === 'Pagi') {
+                    badgeClass = 'bg-orange-50 text-orange-600 border border-orange-200/50';
+                    borderClass = 'border-l-orange-500';
+                } else if (p.shift === 'Siang') {
+                    badgeClass = 'bg-emerald-50 text-emerald-600 border border-emerald-200/50';
+                    borderClass = 'border-l-emerald-500';
+                } else {
+                    badgeClass = 'bg-indigo-50 text-indigo-600 border border-indigo-200/50';
+                    borderClass = 'border-l-indigo-500';
+                }
+
+                // Different buttons based on Active vs History
+                let actionButtons = '';
+                if (activeTab === 'active') {
+                    actionButtons = `
+                        <button onclick="startEdit(${p.id})" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-blue-600 transition" title="Ubah Data">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openConfirmArchive(${p.id})" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-emerald-600 transition" title="Arsipkan Data">
+                            <i data-lucide="archive" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openConfirmDelete(${p.id})" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-red-600 transition" title="Hapus Data">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    `;
+                } else {
+                    actionButtons = `
+                        <button onclick="restorePatient(${p.id})" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-blue-600 transition" title="Pulihkan Pasien">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openConfirmDelete(${p.id})" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-red-600 transition" title="Hapus Permanen">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    `;
+                }
+
+                htmlContent += `
+                    <div class="bg-white rounded-2xl shadow-sm border-l-8 ${borderClass} border border-slate-200 overflow-hidden print-card hover:shadow-md transition">
+                        <div class="p-5">
+                            <!-- Upper Section -->
+                            <div class="flex justify-between items-start border-b border-slate-100 pb-3 mb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">PASIEN RAWAT INAP</span>
+                                    <h3 class="text-lg font-extrabold text-slate-800 uppercase tracking-tight mt-0.5">${p.name}</h3>
+                                    <div class="flex items-center gap-1.5 mt-1 text-slate-500">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-500"></i>
+                                        <span class="text-xs font-bold text-blue-600 uppercase">BED: ${p.bed}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase ${badgeClass}">
+                                        Shift ${p.shift}
+                                    </span>
+                                    
+                                    <!-- Action buttons (Hidden on Print) -->
+                                    <div class="flex items-center gap-1 no-print">
+                                        ${actionButtons}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mid Section: Diagnosis & SBAR -->
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div class="md:col-span-1 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Diagnosis Medis</span>
+                                    <p class="text-xs font-bold text-slate-700 leading-normal uppercase">${p.diagnosis}</p>
+                                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mt-3.5 mb-1">Perawat Penanggung Jawab</span>
+                                    <p class="text-xs font-bold text-blue-600">${p.pj}</p>
+                                </div>
+
+                                <!-- SBAR Detail Panels -->
+                                <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div class="bg-orange-50/20 p-3 rounded-xl border border-orange-100/40">
+                                        <div class="flex items-center gap-1.5 mb-1">
+                                            <span class="w-5 h-5 flex items-center justify-center bg-orange-500 text-white rounded-full text-[10px] font-black">S</span>
+                                            <span class="text-[10px] font-bold text-orange-700 uppercase tracking-wider">Situation</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed font-medium">${p.s}</p>
+                                    </div>
+                                    <div class="bg-emerald-50/20 p-3 rounded-xl border border-emerald-100/40">
+                                        <div class="flex items-center gap-1.5 mb-1">
+                                            <span class="w-5 h-5 flex items-center justify-center bg-emerald-500 text-white rounded-full text-[10px] font-black">B</span>
+                                            <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Background</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed font-medium">${p.b}</p>
+                                    </div>
+                                    <div class="bg-blue-50/20 p-3 rounded-xl border border-blue-100/40">
+                                        <div class="flex items-center gap-1.5 mb-1">
+                                            <span class="w-5 h-5 flex items-center justify-center bg-blue-500 text-white rounded-full text-[10px] font-black">A</span>
+                                            <span class="text-[10px] font-bold text-blue-700 uppercase tracking-wider">Assessment</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed font-medium">${p.a}</p>
+                                    </div>
+                                    <div class="bg-indigo-50/20 p-3 rounded-xl border border-indigo-100/40">
+                                        <div class="flex items-center gap-1.5 mb-1">
+                                            <span class="w-5 h-5 flex items-center justify-center bg-indigo-500 text-white rounded-full text-[10px] font-black">R</span>
+                                            <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-wider">Recommendation</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed font-medium">${p.r}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Stamp -->
+                            <div class="border-t border-slate-100 mt-4 pt-3 flex justify-between items-center text-[10px] text-slate-400">
+                                <div class="flex items-center gap-1">
+                                    <i data-lucide="refresh-cw" class="w-3 h-3 text-slate-400"></i>
+                                    <span>Diperbarui pada: ${p.timestamp}</span>
+                                </div>
+                                <div class="hidden print:block flex items-center gap-8 mt-2 text-slate-500">
+                                    <span>Paraf Operan Shif: ___________________</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = htmlContent;
+            lucide.createIcons();
+        }
+
+        // --- UPDATE STATS LOGIC ---
+        function updateStats() {
+            const total = patients.length;
+            const pagi = patients.filter(p => p.shift === 'Pagi').length;
+            const siang = patients.filter(p => p.shift === 'Siang').length;
+            const malam = patients.filter(p => p.shift === 'Malam').length;
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-pagi').innerText = pagi;
+            document.getElementById('stat-siang').innerText = siang;
+            document.getElementById('stat-malam').innerText = malam;
+        }
+    </script>
+</body>
+</html>
